@@ -1,0 +1,870 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+}
+
+.game {
+    width: 420px;
+    max-width: 95vw;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+p {
+    color: #ccc;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================
+   START SCREEN
+========================= */
+
+#startScreen {
+    padding: 40px 20px;
+}
+
+#startScreen h1 {
+    font-size: 42px;
+}
+
+#startBtn,
+#restartBtn {
+    margin-top: 25px;
+
+    padding: 15px 45px;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    background: white;
+    color: black;
+
+    transition: transform 0.15s ease;
+}
+
+#startBtn:hover,
+#restartBtn:hover {
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   GAME SCREEN
+========================= */
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 19px;
+
+    margin: 12px 5px;
+}
+
+.stats b {
+    font-size: 21px;
+}
+
+
+/* =========================
+   COURT
+========================= */
+
+.court {
+    position: relative;
+
+    width: 100%;
+    height: 500px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #303030 0%,
+            #202020 55%,
+            #181818 100%
+        );
+
+    border: 3px solid #fff;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 0 25px rgba(255, 255, 255, 0.08),
+        inset 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+
+/* =========================
+   COURT LINES
+========================= */
+
+.court::before {
+    content: "";
+
+    position: absolute;
+
+    width: 170px;
+    height: 170px;
+
+    border: 2px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 50%;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+}
+
+.court::after {
+    content: "";
+
+    position: absolute;
+
+    width: 100%;
+    height: 2px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    left: 0;
+    top: 50%;
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   TARGET
+========================= */
+
+#target {
+    position: absolute;
+
+    width: 100px;
+    height: 100px;
+
+    border: 5px solid #00ff88;
+
+    border-radius: 50%;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 2;
+
+    box-shadow:
+        0 0 10px rgba(0, 255, 136, 0.5),
+        0 0 25px rgba(0, 255, 136, 0.2);
+
+    transition:
+        width 0.2s ease,
+        height 0.2s ease;
+}
+
+
+/* =========================
+   AIM POINT
+========================= */
+
+#aimPoint {
+    position: absolute;
+
+    width: 24px;
+    height: 24px;
+
+    background: white;
+
+    border: 4px solid #00ff88;
+
+    border-radius: 50%;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    box-shadow:
+        0 0 10px rgba(255, 255, 255, 0.8),
+        0 0 20px rgba(0, 255, 136, 0.6);
+
+    animation:
+        aimPulse 1.2s infinite ease-in-out;
+}
+
+
+@keyframes aimPulse {
+
+    0% {
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            translate(-50%, -50%)
+            scale(1.18);
+    }
+
+    100% {
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+}
+
+
+/* =========================
+   BALL
+   SMOOTH STRAIGHT MOVEMENT
+========================= */
+
+#ball {
+    position: absolute;
+
+    font-size: 55px;
+
+    left: 50%;
+    bottom: 30px;
+
+    transform: translateX(-50%);
+
+    /*
+       Ball শুধু সামনে/উপরে যাবে।
+       ডানে-বামে কোনো transition নেই।
+    */
+
+    transition:
+        top 0.35s cubic-bezier(
+            0.22,
+            0.61,
+            0.36,
+            1
+        ),
+        bottom 0.35s cubic-bezier(
+            0.22,
+            0.61,
+            0.36,
+            1
+        );
+
+    z-index: 5;
+
+    user-select: none;
+
+    pointer-events: none;
+
+    filter:
+        drop-shadow(
+            0 5px 6px rgba(0, 0, 0, 0.5)
+        );
+}
+
+
+/* =========================
+   SHOOT BUTTON
+========================= */
+
+#shootBtn {
+    margin-top: 20px;
+
+    padding: 15px 50px;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    background: white;
+    color: black;
+
+    transition:
+        transform 0.12s ease,
+        opacity 0.15s ease;
+}
+
+#shootBtn:hover {
+    transform: scale(1.05);
+}
+
+#shootBtn:active {
+    transform: scale(0.96);
+}
+
+#shootBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+#message {
+    font-size: 17px;
+
+    min-height: 25px;
+
+    transition:
+        transform 0.15s ease;
+}
+
+
+/* =========================
+   GAME OVER
+========================= */
+
+#gameOverScreen {
+    padding: 40px 20px;
+}
+
+#gameOverScreen h1 {
+    font-size: 42px;
+}
+
+.finalScore {
+    font-size: 70px;
+
+    font-weight: bold;
+
+    margin: 15px 0;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 500px) {
+
+    .game {
+        width: 95vw;
+    }
+
+    .court {
+        height: 450px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    #startScreen h1 {
+        font-size: 36px;
+    }
+
+    #ball {
+        font-size: 50px;
+    }
+}
+
+
+/* =========================
+   BEAUTIFUL HOME SCREEN
+========================= */
+
+#startScreen {
+    min-height: 500px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 35px 20px;
+
+    position: relative;
+    overflow: hidden;
+
+    border-radius: 24px;
+
+    background:
+        radial-gradient(
+            circle at 50% 25%,
+            rgba(255, 255, 255, 0.12),
+            transparent 35%
+        ),
+        linear-gradient(
+            160deg,
+            #1f1f1f,
+            #111111
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+
+/* =========================
+   DECORATIVE BASKETBALL
+========================= */
+
+#startScreen::before {
+    content: "🏀";
+
+    position: absolute;
+
+    font-size: 150px;
+
+    top: -35px;
+    right: -30px;
+
+    opacity: 0.08;
+
+    transform: rotate(18deg);
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   SMALL FLOATING GLOW
+========================= */
+
+#startScreen::after {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    left: -80px;
+    bottom: -80px;
+
+    border-radius: 50%;
+
+    background: rgba(0, 255, 136, 0.08);
+
+    filter: blur(20px);
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+#startScreen h1 {
+    margin: 0;
+
+    font-size: 44px;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.5);
+
+    animation:
+        homeTitle 2.5s ease-in-out infinite;
+}
+
+
+@keyframes homeTitle {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   SUBTITLE
+========================= */
+
+#startScreen p {
+    margin: 10px 0;
+
+    color: #bdbdbd;
+
+    font-size: 16px;
+}
+
+
+/* =========================
+   BEST SCORE
+========================= */
+
+#startScreen p strong {
+    color: white;
+
+    font-size: 20px;
+}
+
+
+/* =========================
+   PLAY BUTTON
+========================= */
+
+#startBtn {
+    position: relative;
+
+    z-index: 5;
+
+    margin-top: 25px;
+
+    min-width: 220px;
+
+    padding: 17px 35px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    font-size: 21px;
+
+    font-weight: bold;
+
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    background: white;
+
+    color: #111;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.35);
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+
+#startBtn:hover {
+
+    transform:
+        translateY(-3px)
+        scale(1.03);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+
+#startBtn:active {
+
+    transform:
+        translateY(1px)
+        scale(0.97);
+}
+
+
+/* =========================
+   HOW TO PLAY BUTTON
+========================= */
+
+#howToBtn {
+
+    position: relative;
+
+    z-index: 5;
+
+    min-width: 180px;
+
+    padding: 11px 25px !important;
+
+    margin-top: 15px !important;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.25) !important;
+
+    border-radius: 12px !important;
+
+    background:
+        rgba(255, 255, 255, 0.08) !important;
+
+    color: white !important;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease;
+}
+
+
+#howToBtn:hover {
+
+    background:
+        rgba(255, 255, 255, 0.15) !important;
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* =========================
+   HOW TO PLAY SCREEN
+========================= */
+
+#howToScreen {
+
+    min-height: 500px;
+
+    padding: 35px 25px;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            160deg,
+            #1f1f1f,
+            #111111
+        );
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.12);
+
+    box-shadow:
+        0 20px 50px
+        rgba(0, 0, 0, 0.5);
+}
+
+
+#howToScreen h1 {
+
+    margin-bottom: 30px;
+
+    font-size: 34px;
+}
+
+
+#howToScreen p {
+
+    text-align: left;
+
+    margin: 14px auto;
+
+    max-width: 310px;
+
+    padding: 13px 16px;
+
+    border-radius: 12px;
+
+    background:
+        rgba(255, 255, 255, 0.06);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+
+    color: #ddd;
+}
+
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+#backBtn {
+
+    margin-top: 20px;
+
+    padding: 12px 30px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: white;
+
+    color: #111;
+
+    font-weight: bold;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease;
+}
+
+
+#backBtn:hover {
+
+    transform:
+        scale(1.04);
+}
+
+
+/* =========================
+   MOBILE HOME SCREEN
+========================= */
+
+@media (max-width: 500px) {
+
+    #startScreen {
+
+        min-height: 460px;
+
+        padding: 30px 15px;
+    }
+
+    #startScreen h1 {
+
+        font-size: 34px;
+    }
+
+    #startScreen::before {
+
+        font-size: 110px;
+    }
+
+    #startBtn {
+
+        min-width: 200px;
+
+        font-size: 19px;
+    }
+
+}/* =========================
+   SWISH EFFECT
+========================= */
+
+.swish-effect {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 90px;
+    height: 90px;
+
+    border: 4px solid rgba(255, 255, 255, 0.9);
+
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%) scale(0.3);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: 10;
+
+    animation: swishPop 0.45s ease-out forwards;
+}
+
+
+@keyframes swishPop {
+
+    0% {
+        transform:
+            translate(-50%, -50%)
+            scale(0.3);
+
+        opacity: 0.9;
+    }
+
+    50% {
+        transform:
+            translate(-50%, -50%)
+            scale(1.15);
+
+        opacity: 0.7;
+    }
+
+    100% {
+        transform:
+            translate(-50%, -50%)
+            scale(1.7);
+
+        opacity: 0;
+    }
+}/* =========================
+   SWISH EFFECT
+========================= */
+
+.swish-effect {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 80px;
+    height: 80px;
+
+    border: 4px solid white;
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%) scale(0.3);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: 20;
+
+    animation: swishPop 0.45s ease-out forwards;
+}
+
+@keyframes swishPop {
+
+    0% {
+        transform: translate(-50%, -50%) scale(0.3);
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}

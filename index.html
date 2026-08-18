@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Shot 🏀</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game">
+        <div id="startScreen">
+            <h1>🏀 PERFECT SHOT</h1>
+            <p>Test your shooting skills</p>
+            <p>🏆 Best Score: <strong id="homeBestScore">0</strong></p>
+            <button id="startBtn">PLAY GAME ▶</button>
+            <br>
+            <button id="howToBtn" style="margin-top:15px;padding:10px 25px;border:none;border-radius:10px;cursor:pointer;">HOW TO PLAY ❓</button>
+        </div>
+
+        <div id="howToScreen" class="hidden">
+            <h1>🎮 HOW TO PLAY</h1>
+            <p>🎯 Aim at the target</p>
+            <p>🏀 Press SHOOT to take your shot</p>
+            <p>❤️ You have 3 lives</p>
+            <p>🔥 Build combos for bonus points</p>
+            <p>⬆️ Score more to reach higher levels</p>
+            <p>🏆 Beat your Best Score</p>
+            <button id="backBtn">← BACK</button>
+        </div>
+
+        <div id="gameScreen" class="hidden">
+            <h1>🏀 PERFECT SHOT</h1>
+            <div class="stats">
+                <div>Score: <b id="score">0</b></div>
+                <div>Best: <b id="bestScore">0</b></div>
+                <div>Level: <b id="level">1</b></div>
+            </div>
+            <div class="stats">
+                <div>Combo: <b id="combo">0</b></div>
+                <div><b id="lives">❤️❤️❤️</b></div>
+            </div>
+
+            <div class="court">
+                <div id="target"><div id="aimPoint"></div></div>
+                <div id="ball">🏀</div>
+            </div>
+
+            <p id="message">🎯 Aim carefully and shoot!</p>
+            <button id="shootBtn">SHOOT 🏀</button>
+        </div>
+
+        <div id="gameOverScreen" class="hidden">
+            <h1>💥 GAME OVER</h1>
+            <p>Your Score</p>
+            <div class="finalScore"><span id="finalScore">0</span></div>
+            <p>🏆 Best Score: <strong id="gameOverBest">0</strong></p>
+            <button id="restartBtn">PLAY AGAIN 🔄</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const howToBtn = document.getElementById("howToBtn");
+        const backBtn = document.getElementById("backBtn");
+        const howToScreen = document.getElementById("howToScreen");
+        const homeBestScore = document.getElementById("homeBestScore");
+
+        homeBestScore.textContent = localStorage.getItem("perfectShotBest") || 0;
+
+        howToBtn.addEventListener("click", function () {
+            startScreen.classList.add("hidden");
+            howToScreen.classList.remove("hidden");
+        });
+
+        backBtn.addEventListener("click", function () {
+            howToScreen.classList.add("hidden");
+            startScreen.classList.remove("hidden");
+        });
+    </script>
+</body>
+</html>
